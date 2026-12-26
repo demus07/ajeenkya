@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Breakpoints follow the original Framer site: phone < 810, tablet 810–1199, desktop ≥ 1200 */
+@theme {
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+
+  --color-paper: #f0f0f0;
+  --color-ink: #0f0f0f;
+  --color-muted: #7d7d7d;
+  --color-line: #e5e5e5;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 810px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Inter Display = Inter at its display optical size */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 32;
+  font-optical-sizing: auto;
+}
+
+/* Type scale lifted from the template */
+.t-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 32;
+  font-weight: 600;
+  font-size: 54px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.t-h3 {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.t-lead {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.t-small {
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.t-stat {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: normal;
+  letter-spacing: normal;
+}
+@media (min-width: 810px) {
+  .t-display {
+    font-size: 64px;
+  }
+  .t-h3 {
+    font-size: 32px;
+    line-height: 0.9;
+    letter-spacing: normal;
+  }
+  .t-lead {
+    font-size: 20px;
+  }
+}
+@media (min-width: 1200px) {
+  .t-display {
+    font-size: 80px;
+  }
+  .t-h3 {
+    font-size: 40px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom cursor replaces the native one on fine pointers */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Dotted divider used in the pricing cards */
+.dotted {
+  background-image: radial-gradient(circle, #b4b4b4 1px, transparent 1.2px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9a9a9a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

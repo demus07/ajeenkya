@@ -1,0 +1,8 @@
+_original-progrex
+.impeccable
+.remember
+.next
+node_modules
+*.tsbuildinfo
+.env*
+.vercel
