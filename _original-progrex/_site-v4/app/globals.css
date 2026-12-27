@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+/* Breakpoints: phone < 810, tablet 810–1199, desktop ≥ 1200 */
+@theme {
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+  --font-sans: var(--font-archivo), var(--font-rupee), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Every colour on the site is one of these. The values change with the look and the mode. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text); /* the accent, safe for text and thin marks */
+}
+
+/* ---------------------------------------------------------------- Looks
+   .on-photo keeps a section dark in light mode too, because it sits on a dark photo. */
+
+/* Cobalt: deep navy, electric blue */
+[data-look="cobalt"],
+[data-look="cobalt"] .on-photo {
+  --bg: #0a1024;
+  --surface: #121a36;
+  --raised: #1c2749;
+  --text: #f4f7ff;
+  --muted: #a6b1ce;
+  --line: #2a3660;
+  --accent: #3262ff;
+  --accent-hover: #2450e6;
+  --on-accent: #ffffff;
+  --accent-text: #93aeff;
+}
+[data-look="cobalt"][data-mode="light"] {
+  --bg: #f1f4fb;
+  --surface: #ffffff;
+  --raised: #e2e9f8;
+  --text: #0a1024;
+  --muted: #505c7a;
+  --line: #cfd8ec;
+  --accent: #1f4dff;
+  --accent-hover: #0f3be6;
+  --on-accent: #ffffff;
+  --accent-text: #1a42e0;
+}
+
+/* Volt: carbon, highlighter lime */
+[data-look="volt"],
+[data-look="volt"] .on-photo {
+  --bg: #121513;
+  --surface: #1b1f1c;
+  --raised: #282d29;
+  --text: #f5f7f2;
+  --muted: #a8afa7;
+  --line: #353b36;
+  --accent: #d2ff3c;
+  --accent-hover: #e0ff74;
+  --on-accent: #121513;
+  --accent-text: #d2ff3c;
+}
+[data-look="volt"][data-mode="light"] {
+  --bg: #f2f4ee;
+  --surface: #ffffff;
+  --raised: #e4e9dd;
+  --text: #121513;
+  --muted: #565d55;
+  --line: #d2d8cb;
+  --accent: #c6f432;
+  --accent-hover: #b6e61d;
+  --on-accent: #121513;
+  --accent-text: #4a6200;
+}
+
+/* Titanium: graphite and platinum, the photos bring the colour */
+[data-look="titanium"],
+[data-look="titanium"] .on-photo {
+  --bg: #111214;
+  --surface: #1a1c1f;
+  --raised: #282b2f;
+  --text: #f6f7f8;
+  --muted: #a7acb3;
+  --line: #363a3f;
+  --accent: #dfe3e8;
+  --accent-hover: #ffffff;
+  --on-accent: #111214;
+  --accent-text: #dfe3e8;
+}
+[data-look="titanium"][data-mode="light"] {
+  --bg: #eceef0;
+  --surface: #fafbfb;
+  --raised: #dde1e5;
+  --text: #111214;
+  --muted: #53585f;
+  --line: #c9ced3;
+  --accent: #17191c;
+  --accent-hover: #33373c;
+  --on-accent: #ffffff;
+  --accent-text: #17191c;
+}
+
+html {
+  --intro: 1.55s; /* how long the opening screen holds before the hero starts */
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 71px;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[data-mode="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.on-photo {
+  background: var(--bg);
+  color: var(--text);
+}
+@media (min-width: 810px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+/* ---------------------------------------------------------------- Type
+   One family. Headlines and numbers use its widest, heaviest cut. */
+.wide {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.t-display,
+.t-h2,
+.t-h3,
+.t-stat {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.t-display {
+  font-size: clamp(33px, 9.1vw, 58px);
+  line-height: 0.98;
+}
+.t-h2 {
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.02;
+}
+.t-h3 {
+  font-size: 23px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.t-stat {
+  font-size: 38px;
+  line-height: 1;
+}
+.t-lead {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.t-small {
+  font-size: 14px;
+  line-height: 1.45;
+}
+@media (min-width: 810px) {
+  .t-display {
+    font-size: clamp(56px, 6.3vw, 90px);
+  }
+  .t-h2 {
+    font-size: clamp(42px, 4.5vw, 68px);
+  }
+  .t-h3 {
+    font-size: 30px;
+  }
+  .t-stat {
+    font-size: 52px;
+  }
+  .t-lead {
+    font-size: 21px;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Opening screen
+   Pure CSS so it never depends on JavaScript. Shown once per visit (see app/layout.tsx),
+   and any click, key or scroll skips it. */
+html[data-intro] {
+  --intro: 0s;
+}
+html[data-intro="seen"] .intro {
+  display: none;
+}
+html[data-intro="skip"] .intro {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  transition: opacity 0.25s;
+  animation: intro-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1.5s both;
+}
+.intro-bar {
+  flex: 1;
+  background: var(--raised);
+  position: relative;
+}
+.intro-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: grow-y 0.3s var(--ease-out-quint) calc(0.1s + var(--i) * 0.055s) both;
+}
+.intro-weeks {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+.intro-weeks > span {
+  display: block;
+  animation: weeks 0.9s steps(15) 0.1s both;
+}
+.intro-weeks i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+}
+.intro-name {
+  display: block;
+  animation: wipe 0.55s var(--ease-out-quint) 0.75s both;
+}
+@keyframes intro-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes weeks {
+  to {
+    transform: translateY(-15em);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% 0);
+  }
+}
+
+/* ---------------------------------------------------------------- Hero */
+.hero-panel {
+  animation: panel-in 0.9s var(--ease-out-quint) calc(var(--intro) + var(--i) * 0.09s) both;
+}
+.hero-item {
+  animation: item-in 0.7s var(--ease-out-quint) calc(var(--intro) + 0.25s + var(--i) * 0.08s) both;
+}
+@keyframes panel-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Phones turned sideways get the wide layout with only ~400px of height */
+@media (min-width: 810px) and (max-height: 620px) {
+  .hero {
+    min-height: 100svh;
+  }
+  .hero .t-display {
+    font-size: min(72px, 12svh);
+  }
+}
+
+/* Pointing at one client gives them more room and quiets the other two */
+@media (hover: hover) and (min-width: 810px) {
+  .hero-panel {
+    transition: flex-grow 0.7s var(--ease-out-quint);
+  }
+  .hero-panel img {
+    transition: opacity 0.5s;
+  }
+  .hero-panel:hover {
+    flex-grow: 1.35;
+  }
+  .hero-panels:hover .hero-panel:not(:hover) img {
+    opacity: 0.45;
+  }
+}
+
+/* Client photo, enlarged */
+dialog.zoom {
+  margin: auto;
+  max-width: min(900px, calc(100vw - 32px));
+  width: 100%;
+  background: transparent;
+}
+dialog.zoom::backdrop {
+  background: rgb(5 7 12 / 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unveil {
+    clip-path: none !important;
+  }
+  html {
+    --intro: 0s;
+    scroll-behavior: auto;
+  }
+  .intro {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -8,16 +8,11 @@ export function BookButton({
   className,
 }: {
   children?: string;
-  variant?: "light" | "dark";
+  variant?: "accent" | "line";
   className?: string;
 }) {
   return (
-    <Button
-      href={bookingHref || "/#book"}
-      external={Boolean(bookingHref)}
-      variant={variant}
-      className={className}
-    >
+    <Button href={bookingHref || "/#start"} external={Boolean(bookingHref)} variant={variant} className={className}>
       {children}
     </Button>
   );

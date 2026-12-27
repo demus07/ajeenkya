@@ -1,27 +1,44 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import localFont from "next/font/local";
-import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
 import { Intro } from "@/components/Intro";
 import { Nav } from "@/components/Nav";
-import { brand } from "@/content/site";
+import { StickyCta } from "@/components/StickyCta";
+import { brand, defaultLook, looks } from "@/content/site";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
-
-// Same tall caps as his posters. The rupee sign lives in the extended file.
-const bebas = localFont({ src: "./fonts/BebasNeue.woff2", variable: "--font-bebas", adjustFontFallback: false });
-const bebasExt = localFont({
-  src: "./fonts/BebasNeue-ext.woff2",
-  variable: "--font-bebas-ext",
+const jost = localFont({
+  src: "./fonts/Jost.woff2",
+  weight: "100 900",
+  variable: "--font-jost",
   adjustFontFallback: false,
-  preload: false,
 });
+// Jost has no rupee sign, so this one-character font (from Figtree) supplies it
+const rupee = localFont({
+  src: "./fonts/Rupee.woff2",
+  weight: "300 900",
+  variable: "--font-rupee",
+  adjustFontFallback: false,
+});
+// Only the letters in "Coach Ajeenkya", for the logo
+const logo = localFont({
+  src: "./fonts/Jost-name.woff2",
+  weight: "100 900",
+  variable: "--font-logo",
+  adjustFontFallback: false,
+});
+
+// Colours are set before first paint so the page never flashes the wrong look.
+// A link can carry the choice: ?look=volt&mode=light
+const lookScript = `(function(d){
+var L=${JSON.stringify(looks.map((l) => l.id))},M=["dark","light"],q=new URLSearchParams(location.search);
+function pick(k,o,f){var v=q.get(k);try{if(o.indexOf(v)>-1)localStorage.setItem(k,v);else v=localStorage.getItem(k)}catch(e){}return o.indexOf(v)>-1?v:f}
+d.dataset.look=pick("look",L,"${defaultLook.look}");d.dataset.mode=pick("mode",M,"${defaultLook.mode}");
+})(document.documentElement)`;
 
 // Runs before first paint, so a returning visitor never sees the opening screen flash and
 // anyone in a hurry can skip it (click, key, scroll or swipe) without waiting for React.
-const introScript = `(function(d){
+const introScript = `;(function(d){
 try{var s=sessionStorage;if(s.getItem("intro")){d.dataset.intro="seen";return}s.setItem("intro","1")}catch(e){}
 var ev=["pointerdown","keydown","wheel","touchmove"];
 function off(){ev.forEach(function(e){removeEventListener(e,skip)})}
@@ -53,17 +70,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geist.variable} ${bebas.variable} ${bebasExt.variable}`}
+      data-look={defaultLook.look}
+      data-mode={defaultLook.mode}
+      className={`${jost.variable} ${rupee.variable} ${logo.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: lookScript + introScript }} />
       </head>
       <body>
         <Intro />
-        <Cursor />
         <Nav />
         <main>{children}</main>
         <Footer />
+        <StickyCta />
       </body>
     </html>
   );

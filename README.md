@@ -14,16 +14,20 @@ npm run dev
 
 "Its about them then me." Clients first (hero, results, videos, reviews), then the offer, then the coach.
 
-## What makes it his
+## The look
 
-- **Colours:** pine `#14231f`, eucalyptus `#a9cfc3`, off-white `#f3f5f1`. Gender neutral at his request, picked from the hoodie shot in his portfolio. Tokens are at the top of `app/globals.css`, with the earlier navy and orange noted there.
-- **Type:** Bebas Neue for headlines and numbers (the tall caps from his posters), Geist for reading.
-- **His quotes** sit between the transformations (`quotes` in `content/site.ts`).
-- **16 weeks:** his minimum commitment. 16 bars fill on the opening screen, then again along the nav as you scroll.
-- **"Walk the talk."** His motto. A section near the end, and the stamp in the footer.
+- **Colours:** three looks (Cobalt, Volt, Titanium), each in dark and light. All values are at the top of `app/globals.css`.
+  Visitors switch from the nav and the choice is remembered. A link can carry it: `/?look=volt&mode=light`.
+- **When Ajeenkya picks one:** set `defaultLook` and turn `showLookPicker` off in `content/site.ts`. Dark/light stays.
+- **Type:** Jost throughout. Headlines are its capitals. The logo is the bold italic.
+- **`.on-photo`** keeps a section dark in light mode, for sections that sit on a dark photo.
+- **16 weeks:** his minimum commitment. 16 bars fill on the opening screen, then along the nav as you scroll.
 
 The opening screen shows once per visit, can be skipped with any click, key or scroll, and is off for reduced motion.
 To remove it, delete `<Intro />` in `app/layout.tsx` and set `--intro: 0s` in `app/globals.css`.
+
+The start form at the end only writes a WhatsApp message. Nothing is stored.
+Earlier versions are in `_original-progrex/` (`_site-v1`, `_site-v2`, `_site-v3`).
 
 ## Adding things
 

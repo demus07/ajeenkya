@@ -1,42 +1,35 @@
 import Link from "next/link";
 import { coachName, nav, socials, whatsappHref } from "@/content/site";
-import { Stamp } from "./Stamp";
-import { ArrowLink, RollText, Wordmark } from "./ui";
+import { Container, TextLink, Wordmark } from "./ui";
 
 export function Footer() {
+  const links = [...socials, ...(whatsappHref ? [{ label: "WhatsApp", href: whatsappHref }] : [])];
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-ink text-white">
-      <div className="mx-auto max-w-[1160px] px-4 pb-6 pt-14 md:pt-20">
-        <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <Stamp />
-          <div className="flex gap-16 md:gap-20">
-            <ul className="flex flex-col">
-              {nav.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="group flex min-h-11 w-fit items-center font-medium md:min-h-8">
-                    <RollText>{l.label}</RollText>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {(socials.length > 0 || whatsappHref) && (
-              <ul className="flex flex-col">
-                {[...socials, ...(whatsappHref ? [{ label: "WhatsApp", href: whatsappHref }] : [])].map((s) => (
-                  <li key={s.label} className="flex min-h-11 items-center md:min-h-8">
-                    <ArrowLink href={s.href} external iconClassName="size-[14px]">
-                      {s.label}
-                    </ArrowLink>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+    <footer className="border-t border-line pb-28 pt-14 md:pb-10">
+      <Container>
+        <Wordmark className="block text-[min(10.6vw,148px)]" />
+        <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap gap-x-7">
+            {nav.map((l) => (
+              <li key={l.label}>
+                <Link href={l.href} className="flex min-h-11 items-center font-semibold underline-offset-[6px] hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="flex gap-x-7">
+            {links.map((s) => (
+              <li key={s.label}>
+                <TextLink href={s.href} external>
+                  {s.label}
+                </TextLink>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-16 md:mt-24" aria-hidden>
-          <Wordmark className="block whitespace-nowrap text-[min(18.4vw,222px)] !leading-[0.8]" />
-        </p>
-        <p className="mt-8 text-white/60">© 2026 {coachName}</p>
-      </div>
+        <p className="t-small mt-6 text-muted">© 2026 {coachName}</p>
+      </Container>
     </footer>
   );
 }

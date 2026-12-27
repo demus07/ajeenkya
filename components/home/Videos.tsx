@@ -9,6 +9,8 @@ export function Videos() {
         id: v.file,
         poster: `/images/video-posters/${v.file}.jpg`,
         src: localVideo(v.file),
+        loop: localVideo(`loops/${v.file}`),
+        length: v.length,
         embed: `https://drive.google.com/file/d/${v.drive}/preview`,
       }))}
     />

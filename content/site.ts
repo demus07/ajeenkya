@@ -13,14 +13,22 @@ export const brand = "Coach Ajeenkya";
 // His handle, set as one word: first part white, second part in the accent colour
 export const wordmark = ["Coach", "Ajeenkya"] as const;
 
-// Footer stamp (notes)
-export const stamp = ["Walk", "the talk."] as const;
+// ---------------------------------------------------------------- Colours
+// Three looks to choose from, each in dark and light. Values are in app/globals.css.
+// Once Ajeenkya picks one: set it as default here and turn the picker off. Dark/light stays.
+export const looks = [
+  { id: "cobalt", label: "Cobalt", swatch: "#3262ff" },
+  { id: "volt", label: "Volt", swatch: "#d2ff3c" },
+  { id: "titanium", label: "Titanium", swatch: "#dfe3e8" },
+] as const;
+export const defaultLook = { look: "cobalt", mode: "dark" } as const;
+export const showLookPicker = true;
 
 export const nav = [
   { label: "Results", href: "/#results" },
-  { label: "Videos", href: "/#videos" },
-  { label: "Plans", href: "/#plans" },
   { label: "Coach", href: "/#coach" },
+  { label: "How it works", href: "/#how" },
+  { label: "Plans", href: "/#plans" },
   { label: "FAQ", href: "/#faq" },
 ] as const;
 
@@ -34,10 +42,12 @@ export const contact = {
   x: "",
 };
 
-const wa = (text: string) =>
+export const wa = (text: string) =>
   contact.whatsapp ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}` : "";
 
 export const whatsappHref = wa(contact.whatsappText);
+export const planHref = (weeks: number) =>
+  wa(`Hi Ajeenkya, I saw your website and I’m interested in the ${weeks} week plan. Can we get on a free call?`);
 export const bookingHref = contact.bookingUrl || wa("Hi Ajeenkya, I saw your website and want to book a free call.");
 
 export const socials = [
@@ -49,7 +59,7 @@ export const socials = [
 
 export const hero = {
   lines: ["Their transformation.", "Your turn."],
-  text: "I’ve coached 350+ people online, from first-timers to clients close to 70. You get a plan that fits your day, and a video call with me every week.",
+  text: "Ajeenkya Patwordhan has coached 350+ people online, from first-timers to clients close to 70. You get a plan that fits your day, and a video call with him every week.",
 };
 
 export const heroClients = [
@@ -58,25 +68,28 @@ export const heroClients = [
   { name: "Tushar Thakre", image: "/images/clients/tushar-cover.jpg", position: "63% 0%" },
 ];
 
+// ---------------------------------------------------------------- The coach (call, notes and his doc)
+
+export const coach = {
+  title: "350+ people trained with me. I was my first client.",
+  role: "Online nutrition and fitness coach",
+  text: "I don’t sell shortcuts. I’ve done the diet, the training and the stage myself, so I know what I’m asking you to do.",
+  portrait: "/images/portfolio/gym-bw.jpg",
+  before: "/images/coach/before.jpg",
+  after: "/images/coach/after.jpg",
+  record: [
+    { value: "350+", label: "people coached online" },
+    { value: "40+", label: "client transformations" },
+    { value: "ICN", label: "competitor in natural bodybuilding, fitness model category" },
+    { value: "Any age", label: "from first-timers to clients close to 70" },
+  ],
+};
+
 // ---------------------------------------------------------------- Results
 
 export const resultsIntro = {
-  // review: Ansul (1.5 years, minimal results), Khushi (no kitchen), Krunal ("gym type"), Pallavi (injury)
-  start: "A year and a half of gym with little to show for it. No kitchen to cook in. Never a gym person. Injured.",
-  turn: "That’s where these people started.",
-};
-
-export const featured = {
-  name: "Pallavi Pande",
-  result: "ICN Mumbai Majestic, 2026",
-  startLabel: "Where she started",
-  start: "Injured, and trying to work out how to train around it.",
-  quote:
-    "Training around your injury is not easy but with Ajeenkya to push me and motivate me, I feel much more confident of my progress!",
-  endLabel: "Where she got to",
-  end: "On stage, competing.",
-  image: "/images/clients/pallavi-2.jpg",
-  beforeAfter: "/images/stories/pallavi-front.jpg",
+  title: "They didn’t start fit either",
+  text: "Injured, no kitchen to cook in, a year and a half of gym with little to show for it. This is where they got to.",
 };
 
 export type Story = {
@@ -90,8 +103,17 @@ export type Story = {
 const shots = (id: string, ...labels: string[]) =>
   labels.map((label) => ({ label, src: `/images/stories/${id}-${label.toLowerCase()}.jpg` }));
 
-// Told big, like Pallavi's. To move someone up from the wall, cut them from `wall` and add a result or a quote.
+// Told big. To move someone up from the wall, cut them from `wall` and add a result or a quote.
 export const stories: Story[] = [
+  {
+    // review + doc
+    name: "Pallavi Pande",
+    result: "Injured, then on stage",
+    text: "She competed at ICN Mumbai Majestic, 2026.",
+    quote:
+      "Training around your injury is not easy but with Ajeenkya to push me and motivate me, I feel much more confident of my progress!",
+    angles: shots("pallavi", "Front"),
+  },
   {
     name: "Dharaneesh",
     result: "75 kg to 60 kg",
@@ -134,11 +156,11 @@ export const wall: Story[] = [
   { name: "Shamika", angles: shots("shamika", "Front") },
 ];
 
-// doc: his lines, placed between the transformations at his request
-export const quotes = [
-  "To become the person you want to be, you must destroy the person you are.",
-  "Fitness isn’t a temporary goal, it’s a lifestyle.",
-];
+// doc: his lines, set over his own photos between the transformations and the offer
+export const quotes = {
+  athlete: "If you want to look like an athlete, start treating yourself like one.",
+  become: "To become the person you want to be, you must destroy the person you are.",
+};
 
 // review: every figure is the client's own
 export const results = [
@@ -188,15 +210,15 @@ export const resultsNote =
 // the card autoplays on mute like the SuperYou reference, and a tap opens it with sound.
 
 export const videos = [
-  { file: "VID-20261211-WA0031", drive: "1mQCg6Ytr6dhMqPIET3ePYJazNVc9_GHl" },
-  { file: "VID-20261222-WA0039", drive: "1FLLJ0MgI1kCa8ByYszWoTpkQ82OKWTQc" },
-  { file: "VID-20261222-WA0008", drive: "1oUjR7_SwszlY-J-Qzv3dGIYrFWcIVzbW" },
-  { file: "VID-20260825-WA0036", drive: "1CAR8VdO3VsbcQa6DqX4mKbukbHP-mrd2" },
-  { file: "VID-20261215-WA0053", drive: "1o-ii--oCH6eHmzGoPdQvSR1VIuERDFSd" },
-  { file: "VID-20261218-WA0056", drive: "1yqWAMczhxM7Qfo7n3rLII4Jf83fxs_o1" },
-  { file: "VID-20261126-WA0018", drive: "1PFbVg9CuHymcnjibR3pe_Nb1FUfTCPVV" },
-  { file: "VID-20261222-WA0059", drive: "1X3P1vgiVoV6WuhZi9yiPibuvCVR4c1VF" },
-  { file: "VID-20260917-WA0016", drive: "1km32i3Pd5Y7ymPyINbYY0C7BTYfzY7kU" },
+  { file: "VID-20261211-WA0031", length: "1:14", drive: "1mQCg6Ytr6dhMqPIET3ePYJazNVc9_GHl" },
+  { file: "VID-20261222-WA0039", length: "1:17", drive: "1FLLJ0MgI1kCa8ByYszWoTpkQ82OKWTQc" },
+  { file: "VID-20261222-WA0008", length: "1:51", drive: "1oUjR7_SwszlY-J-Qzv3dGIYrFWcIVzbW" },
+  { file: "VID-20260825-WA0036", length: "1:57", drive: "1CAR8VdO3VsbcQa6DqX4mKbukbHP-mrd2" },
+  { file: "VID-20261215-WA0053", length: "1:27", drive: "1o-ii--oCH6eHmzGoPdQvSR1VIuERDFSd" },
+  { file: "VID-20261218-WA0056", length: "1:16", drive: "1yqWAMczhxM7Qfo7n3rLII4Jf83fxs_o1" },
+  { file: "VID-20261126-WA0018", length: "2:14", drive: "1PFbVg9CuHymcnjibR3pe_Nb1FUfTCPVV" },
+  { file: "VID-20261222-WA0059", length: "2:07", drive: "1X3P1vgiVoV6WuhZi9yiPibuvCVR4c1VF" },
+  { file: "VID-20260917-WA0016", length: "1:40", drive: "1km32i3Pd5Y7ymPyINbYY0C7BTYfzY7kU" },
 ];
 
 // ---------------------------------------------------------------- Written reviews
@@ -269,6 +291,7 @@ export const steps: {
   note?: string;
   list: string[];
   image: string;
+  position?: string;
 }[] = [
   {
     tab: "Free call",
@@ -278,7 +301,7 @@ export const steps: {
     listTitle: "Honest timelines",
     note: "I don’t make fake commitments or promises.",
     list: [],
-    image: "/images/clients/tushar-3.jpg",
+    image: "/images/portfolio/studio-lift.jpg",
   },
   {
     tab: "Your plan",
@@ -291,7 +314,7 @@ export const steps: {
       "A full gym, a society gym or no gym",
       "Vegetarian and vegan diets",
     ],
-    image: "/images/clients/pallavi-gym.jpg",
+    image: "/images/clients/tushar-3.jpg",
   },
   {
     tab: "Every week",
@@ -304,9 +327,25 @@ export const steps: {
       "A message from me if you go quiet",
       "Help with sleep, stress and habits",
     ],
-    image: "/images/clients/tushar-1.jpg",
+    image: "/images/portfolio/beach-flex.jpg",
+    position: "50% 45%",
   },
 ];
+
+// ---------------------------------------------------------------- Why a coach (call)
+
+export const compare = {
+  title: "ChatGPT can write you a diet. It can’t get you to follow it.",
+  them: "A diet chart or ChatGPT",
+  me: "Coaching with me",
+  rows: [
+    ["Your plan", "A basic one", "Built around your food, your gym and your day"],
+    ["If you go quiet", "Nothing happens", "I message you"],
+    ["If progress stops", "You work it out", "We fix it on your next video call"],
+    ["Trips and weddings", "The same plan", "We plan for them before they happen"],
+    ["After it ends", "You’re on your own", "You stay in the members’ community for life"],
+  ],
+};
 
 // ---------------------------------------------------------------- Two approaches (notes)
 
@@ -360,7 +399,7 @@ export const plans = [
   {
     weeks: 52,
     price: 44000,
-    text: "For the big goals. If you have 20 kg to lose, this is the one.",
+    text: "For the big goals. If you have 20 kg to lose, this is the one. It’s also the lowest price per week.",
   },
 ];
 
@@ -369,9 +408,19 @@ export const included = [
   "Personal workout plan",
   "30-minute video call every week",
   "WhatsApp access to me",
-  "The Coachivaa app",
+  "Help with sleep, stress and habits",
   "Members’ community, for life",
 ];
+
+// The app his plans run on. The logo comes straight from Coachivaa's own site.
+export const app = {
+  name: "Coachivaa",
+  href: "https://coachivaa.com",
+  logoOnDark: "https://coachivaa.com/brand/lockup-light.png",
+  logoOnLight: "https://coachivaa.com/brand/lockup-dark.png",
+  text: "Your diet, your workouts and your progress, in one app.",
+  link: "See the app",
+};
 
 // notes: people should register this first, and it holds before and after the plan
 export const community = {
@@ -395,24 +444,6 @@ export const beyond = {
   ],
 };
 
-// ---------------------------------------------------------------- Coach
-
-export const coach = {
-  title: coachName,
-  description: "Online nutrition and fitness coach. Competed in natural bodybuilding, in the fitness model category.",
-  before: "/images/coach/before.jpg",
-  after: "/images/coach/after.jpg",
-  stage: "/images/coach/icn-medal.jpg",
-  // doc
-  quote:
-    "My mission is not just to provide diet and workout plans, but to educate and empower my clients to maintain their healthy lifestyle long after our sessions.",
-  stats: [
-    { value: 350, suffix: "+", label: "People coached" },
-    { value: 40, suffix: "+", label: "Client transformations" },
-    { value: 30, suffix: " min", label: "On video with you, every week" },
-  ],
-};
-
 // ---------------------------------------------------------------- Walk the talk (notes + his portfolio folder)
 
 export const walk = {
@@ -426,6 +457,14 @@ export const reels: { title: string; poster: string; drive?: string; instagram?:
 ];
 
 // ---------------------------------------------------------------- FAQ (questions he answers in DMs)
+
+export const faqAsk = {
+  title: "Don’t see your question?",
+  text: "Ask me directly. I’ll reply myself.",
+  button: "Ask me on WhatsApp",
+  message: "Hi Ajeenkya, I saw your website and I have a question.",
+  image: "/images/coach/medal-cut.webp",
+};
 
 export const faqs = [
   {
@@ -453,19 +492,21 @@ export const faqs = [
     a: "You book a slot on my calendar and we talk for 30 minutes on video. We go through your progress, what happened that week and what to change. Between calls, I’m on WhatsApp.",
   },
   {
-    q: "Can’t I just ask ChatGPT for a plan?",
-    a: "It can give you a basic one. It won’t message you to ask if you’ve eaten, or notice that you’ve stopped making progress.",
-  },
-  {
     q: "What happens when my plan ends?",
     a: "You stay in the members’ community, where we push each other daily, for life. You’ll see everyone’s gym check-ins, my own meals and my training videos.",
   },
 ];
 
-// ---------------------------------------------------------------- Closing (doc)
+// ---------------------------------------------------------------- Closing (doc) and the start form
 
 export const closing = {
-  lines: ["Why wait", "until tomorrow", "when we can", "start today?"],
-  text: "The first call is free. Tell me where you are and where you want to get to.",
-  image: "/images/portfolio/gym-bw.jpg",
+  title: "Why wait until tomorrow when we can start today?",
+  text: "Answer three things. Your message to me writes itself, and the first call is free.",
+  image: "/images/portfolio/hoodie-clean.jpg",
 };
+
+export const startForm = [
+  { key: "goal", ask: "What do you want?", options: ["Lose fat", "Build muscle", "Get stage or shoot ready", "Feel fitter"] },
+  { key: "place", ask: "Where do you train?", options: ["Full gym", "Society gym", "At home", "I don’t train yet"] },
+  { key: "time", ask: "How long can you give it?", options: ["16 weeks", "24 weeks", "52 weeks", "Not sure yet"] },
+] as const;

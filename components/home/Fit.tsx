@@ -1,6 +1,5 @@
 import { fit } from "@/content/site";
 import { Check, Cross } from "../Icons";
-import { Reveal } from "../motion";
 import { Section, SectionHeader } from "../ui";
 
 export function Fit() {
@@ -9,34 +8,21 @@ export function Fit() {
     { title: "Don’t join if", items: fit.no, yes: false },
   ];
   return (
-    <Section id="fit">
-      <Reveal>
-        <SectionHeader
-          n="06" label="WHO IT’S FOR"
-          title="Read this before you book"
-          description="I’d rather tell you now than three weeks in."
-          titleAs="h2"
-        />
-      </Reveal>
-      <div className="grid gap-8 md:grid-cols-2 md:gap-2">
+    <Section id="fit" className="!pt-0">
+      <SectionHeader title="I don’t take everyone" description="I’d rather tell you now than three weeks in." />
+      <div className="grid gap-12 md:grid-cols-2 md:gap-10">
         {cols.map((c) => (
           <div key={c.title}>
-            <h3 className="t-lead mb-3">{c.title}</h3>
-            <ul className="flex flex-col gap-2">
-              {c.items.map((item, i) => (
-                <li key={item}>
-                  <Reveal
-                    delay={i * 0.05}
-                    y={30}
-                    className="flex min-h-[67px] items-center gap-3 rounded-lg bg-white px-6 py-4"
-                  >
-                    {c.yes ? (
-                      <Check className="size-3.5 shrink-0 text-accent-ink" />
-                    ) : (
-                      <Cross className="size-2.5 shrink-0 text-muted" />
-                    )}
-                    <span className={c.yes ? "" : "text-muted"}>{item}</span>
-                  </Reveal>
+            <h3 className="t-h3 mb-5">{c.title}</h3>
+            <ul className="border-t border-line">
+              {c.items.map((item) => (
+                <li key={item} className="flex items-baseline gap-4 border-b border-line py-4">
+                  {c.yes ? (
+                    <Check className="size-3.5 shrink-0 text-accent-text" />
+                  ) : (
+                    <Cross className="size-3 shrink-0 text-muted" />
+                  )}
+                  <span className={c.yes ? "font-semibold" : "text-muted"}>{item}</span>
                 </li>
               ))}
             </ul>
