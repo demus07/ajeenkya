@@ -485,8 +485,6 @@ export const faqAsk = {
   button: "Ask me on WhatsApp",
   message: "Hi Ajeenkya, I saw your website and I have a question.",
   image: "/images/coach/call-frame.jpg", // a frame from his supplements reel
-  name: "Ajeenkya",
-  call: "Your weekly call, 30 minutes",
 };
 
 // `short` is what shows on phones, where the questions sit in a row

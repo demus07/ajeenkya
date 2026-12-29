@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import { coachName, faqAsk, faqs, wa } from "@/content/site";
-import { Camera, Mic } from "./Icons";
 import { Button, Container, cx } from "./ui";
 
 // The answers aren't all on screen at once, so search engines get them here
@@ -44,21 +43,6 @@ export function Faq() {
             sizes="(min-width: 1200px) 840px, 100vw"
             className="object-cover object-[50%_30%] lg:object-[50%_20%]"
           />
-          <p className="absolute left-3.5 top-3.5 bg-bg px-3 py-2 leading-[1.25] md:left-6 md:top-6 md:px-4 md:py-3">
-            <span className="block text-[17px] font-bold md:text-[20px]">{faqAsk.name}</span>
-            <span className="block text-[14px] text-muted md:text-[16px]">{faqAsk.call}</span>
-          </p>
-          <div
-            aria-hidden
-            className="absolute right-3.5 top-3.5 h-[102px] w-[78px] overflow-hidden bg-accent text-on-accent md:right-6 md:top-6 md:h-[196px] md:w-[150px]"
-          >
-            <svg viewBox="0 0 150 196" className="size-full" fill="currentColor">
-              <circle cx="75" cy="86" r="30" />
-              <path d="M12 200c0-44 26-70 63-70s63 26 63 70z" />
-            </svg>
-            <span className="absolute left-2.5 top-1.5 text-[14px] font-bold md:text-[17px]">You</span>
-          </div>
-
           <div className="absolute inset-x-4 bottom-5 md:inset-x-11 md:bottom-8">
             <p
               aria-live="polite"
@@ -72,13 +56,7 @@ export function Faq() {
                 ))}
               </span>
             </p>
-            <div className="mt-7 flex justify-center gap-3 max-lg:hidden">
-              <span aria-hidden className="flex size-[54px] items-center justify-center bg-bg">
-                <Mic className="size-6" />
-              </span>
-              <span aria-hidden className="flex size-[54px] items-center justify-center bg-bg">
-                <Camera className="size-6" />
-              </span>
+            <div className="mt-7 flex justify-center max-lg:hidden">
               <Button href={ask} external>
                 {faqAsk.button}
               </Button>
