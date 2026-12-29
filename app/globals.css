@@ -336,6 +336,36 @@ html[data-intro="skip"] .intro {
   }
 }
 
+/* The FAQ call keeps the shape it was designed in (740 x 900) on every wide screen, so the photo is never
+   stretched into his face. The questions take the room that is left beside it. */
+.faq-call {
+  --call-h: clamp(900px, 48vw, 1000px);
+  --call-w: min(52vw, calc(var(--call-h) * 0.822));
+  --list-w: min(760px, calc(100vw - var(--call-w) - max(40px, (100vw - 1320px) / 2 + 40px) - 64px));
+}
+
+/* Live captions on the FAQ call: each line gets its own dark box, and the words arrive as he says them */
+.caption {
+  background: var(--bg);
+  padding: 0.16em 0.4em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.caption span {
+  animation: caption-word 0.18s both;
+  animation-delay: calc(var(--i) * 32ms);
+}
+@keyframes caption-word {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caption span {
+    animation: none;
+  }
+}
+
 /* A logo that comes in two versions */
 [data-mode="light"] .light-hidden,
 [data-mode="dark"] .dark-hidden {

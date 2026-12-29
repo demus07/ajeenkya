@@ -4,9 +4,6 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    remotePatterns: [new URL("https://coachivaa.com/brand/**")],
-  },
   turbopack: {
     rules: {
       "*.css": {

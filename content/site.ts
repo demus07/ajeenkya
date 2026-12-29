@@ -38,7 +38,7 @@ export const contact = {
   bookingUrl: "", // his Calendly link
   whatsapp: "919833790586", // digits only with country code
   whatsappText: "Hi Ajeenkya, I saw your website and want to know more about coaching.",
-  instagram: "",
+  instagram: "https://www.instagram.com/coachajeenkya/",
   x: "",
 };
 
@@ -412,12 +412,12 @@ export const included = [
   "Members’ community, for life",
 ];
 
-// The app his plans run on. The logo comes straight from Coachivaa's own site.
+// The app his plans run on
 export const app = {
   name: "Coachivaa",
   href: "https://coachivaa.com",
-  logoOnDark: "https://coachivaa.com/brand/lockup-light.png",
-  logoOnLight: "https://coachivaa.com/brand/lockup-dark.png",
+  logoOnDark: "/brand/coachivaa-white.png",
+  logoOnLight: "/brand/coachivaa-blue.png",
   text: "Your diet, your workouts and your progress, in one app.",
   link: "See the app",
 };
@@ -451,48 +451,79 @@ export const walk = {
   description: "I won’t ask you to do anything I don’t do myself.",
 };
 
-// Add his reels here. Instagram: { title, instagram: "the code after /reel/ in the link", poster: "/images/..." }
+// The show reel inside "Walk the talk"
 export const reels: { title: string; poster: string; drive?: string; instagram?: string }[] = [
   { title: "My ICN show", poster: "/images/coach/icn-stage.jpg", drive: "1G3WNYBcRD6nJGGK7JRn8BUtXAcLwh4wj" },
 ];
 
 // ---------------------------------------------------------------- FAQ (questions he answers in DMs)
 
-export const faqAsk = {
-  title: "Don’t see your question?",
-  text: "Ask me directly. I’ll reply myself.",
-  button: "Ask me on WhatsApp",
-  message: "Hi Ajeenkya, I saw your website and I have a question.",
-  image: "/images/coach/medal-cut.webp",
+// ---------------------------------------------------------------- Reels (from @coachajeenkya, views as of 29 Dec 2026)
+
+export const reelsSection = {
+  title: "What I teach for free",
+  description: "Diet myths, training and real client results, on Instagram at @coachajeenkya.",
+  follow: "Follow me on Instagram",
 };
 
+// id is the code after /reel/ in the Instagram link. The cover goes in public/images/reels.
+// outside: true when Instagram won't play it on other sites, so the card opens Instagram instead.
+export const igReels: { id: string; title: string; cover: string; views?: string; outside?: boolean }[] = [
+  { id: "Dg44fcmBi4e", title: "Are rice and roti the problem?", cover: "rice-roti" },
+  { id: "DhACJW-ocQ8", title: "Food labels are fooling you", cover: "food-labels" },
+  { id: "Dgh0dBkOwWp", title: "Can you eat after 7 pm?", cover: "after-7pm" },
+  { id: "Dgpapkiogpf", title: "Do 100 crunches burn belly fat?", cover: "crunches" },
+  { id: "DV51SvpCMl3", title: "My own nine months", cover: "nine-months", views: "1.2M views" },
+  { id: "DXWrbeDiXI_", title: "Rishi built muscle as a vegetarian", cover: "rishi", views: "11.2K views", outside: true },
+  { id: "DgsBIdioPXq", title: "Pallavi, 43, a mom and a teacher", cover: "pallavi", outside: true },
+];
+
+export const faqAsk = {
+  title: "What people ask me",
+  hint: "Tap a question and I’ll answer it, the way I do on our weekly call.",
+  hintPhone: "Don’t see your question? I’ll reply myself.",
+  button: "Ask me on WhatsApp",
+  message: "Hi Ajeenkya, I saw your website and I have a question.",
+  image: "/images/coach/call-frame.jpg", // a frame from his supplements reel
+  name: "Ajeenkya",
+  call: "Your weekly call, 30 minutes",
+};
+
+// `short` is what shows on phones, where the questions sit in a row
 export const faqs = [
   {
     q: "How fast will I see results?",
+    short: "How fast will I see results?",
     a: "It depends on where you start and how closely you follow the plan. I’ll give you an honest timeline on the call, and I won’t promise something I can’t deliver.",
   },
   {
     q: "Can I join for just one month?",
+    short: "Can I join for one month?",
     a: "No. 16 weeks is the minimum, because one month isn’t enough to change anything.",
   },
   {
     q: "Do I have to weigh and track my food?",
+    short: "Do I have to weigh my food?",
     a: "It’s your choice. If you weigh your food, you get faster results. If you only do portion control, it still works, but slower. Weighing takes about five minutes the night before, and I’ll show you how.",
   },
   {
     q: "I’m vegetarian. Will this work?",
+    short: "I’m vegetarian. Will it work?",
     a: "Yes. I’ve coached vegetarian and vegan clients. One of them deadlifts 120 kg.",
   },
   {
     q: "What if I travel or have a wedding to go to?",
+    short: "What if I travel?",
     a: "Tell me before it happens. We plan what you can and can’t do that week, and the timeline I give you already leaves room for it.",
   },
   {
     q: "How do the weekly calls work?",
+    short: "How do weekly calls work?",
     a: "You book a slot on my calendar and we talk for 30 minutes on video. We go through your progress, what happened that week and what to change. Between calls, I’m on WhatsApp.",
   },
   {
     q: "What happens when my plan ends?",
+    short: "What happens after my plan?",
     a: "You stay in the members’ community, where we push each other daily, for life. You’ll see everyone’s gym check-ins, my own meals and my training videos.",
   },
 ];

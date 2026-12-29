@@ -6,6 +6,7 @@ import { Compare } from "@/components/home/Compare";
 import { Fit } from "@/components/home/Fit";
 import { Hero } from "@/components/home/Hero";
 import { Pace } from "@/components/home/Pace";
+import { Reels } from "@/components/home/Reels";
 import { Results } from "@/components/home/Results";
 import { Reviews } from "@/components/home/Reviews";
 import { Start } from "@/components/home/Start";
@@ -33,6 +34,7 @@ export default function Home() {
       <Pricing />
       <Beyond />
       <Walk />
+      <Reels />
       <Faq />
       <Start />
     </>

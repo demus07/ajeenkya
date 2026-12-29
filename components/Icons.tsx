@@ -82,3 +82,19 @@ export function Sound({ className }: P) {
     </svg>
   );
 }
+
+export function Mic({ className }: P) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden {...stroke(2)}>
+      <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3" />
+    </svg>
+  );
+}
+
+export function Camera({ className }: P) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden {...stroke(2)}>
+      <path d="M5 6h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM15 11l6-4v10l-6-4z" />
+    </svg>
+  );
+}

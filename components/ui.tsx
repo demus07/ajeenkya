@@ -82,9 +82,9 @@ export function TextLink({ href, children, external }: { href: string; children:
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cx("whitespace-nowrap font-bold uppercase leading-none tracking-[-0.03em]", className)} style={{ fontFamily: "var(--font-logo)" }}>
+    <span className={cx("whitespace-nowrap font-normal uppercase leading-none tracking-[-0.03em]", className)} style={{ fontFamily: "var(--font-logo)" }}>
       {wordmark[0]}
-      <span className="text-accent-text">{wordmark[1]}</span>
+      <span className="font-extrabold">{wordmark[1]}</span>
     </span>
   );
 }

@@ -9,7 +9,7 @@ import { EASE } from "../motion";
 import { Drift } from "../Drift";
 import { Section, cx } from "../ui";
 
-export type VideoItem = { id: string; poster: string; src?: string | null; loop?: string | null; length?: string; embed: string };
+export type VideoItem = { id: string; poster: string; src?: string | null; loop?: string | null; length?: string; embed: string; post?: boolean };
 type Item = VideoItem;
 
 export function PlayMark() {
@@ -49,6 +49,29 @@ function Loop({ src }: { src: string }) {
   );
 }
 
+// Drive and Instagram take a few seconds, so the cover stays up until the player is there
+function Embed({ item }: { item: Item }) {
+  const [ready, setReady] = useState(false);
+  return (
+    <>
+      {!ready && (
+        <span className="absolute inset-0 overflow-hidden bg-black" aria-hidden>
+          <Image src={item.poster} alt="" fill sizes="440px" className="object-contain opacity-60" />
+          <span className="absolute inset-0 m-auto size-10 animate-spin rounded-full border-[3px] border-white/30 border-t-white motion-reduce:animate-none" />
+        </span>
+      )}
+      <iframe
+        src={item.embed}
+        title="Video"
+        allow="autoplay; fullscreen"
+        allowFullScreen
+        onLoad={() => setReady(true)}
+        className={cx("relative size-full", !item.post && "bg-black", !ready && "opacity-0")}
+      />
+    </>
+  );
+}
+
 // Portalled to <body> so it sits above the fixed nav
 function VideoModal({
   open,
@@ -80,19 +103,19 @@ function VideoModal({
           onClick={onClose}
         >
           <div
-            className="relative aspect-[9/16] h-[min(86svh,calc((100vw-32px)*16/9))]"
+            // An Instagram post brings its own header and footer, so it gets a page-shaped box
+            className={cx(
+              "relative",
+              open.post
+                ? "h-[min(84svh,720px)] w-[min(440px,calc(100vw-32px))] bg-white"
+                : "aspect-[9/16] h-[min(86svh,calc((100vw-32px)*16/9))]",
+            )}
             onClick={(e) => e.stopPropagation()}
           >
             {open.src ? (
               <video src={open.src} poster={open.poster} controls autoPlay playsInline className="size-full" />
             ) : (
-              <iframe
-                src={open.embed}
-                title="Video"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className="size-full bg-black"
-              />
+              <Embed key={open.id} item={open} />
             )}
           </div>
           <button

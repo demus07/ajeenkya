@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Chevron, Pause, Play } from "./Icons";
 import { SectionHeader, cx } from "./ui";
 
@@ -39,6 +39,9 @@ export function Drift<T>({
   const hold = useRef({ over: false, focus: false, until: 0 });
   const [paused, setPaused] = useState(false);
   const reduce = useSyncExternalStore(subReduce, () => window.matchMedia(REDUCE).matches, () => false);
+
+  // A short list needs two repeats, or a very wide screen reaches the end before the loop closes
+  const repeats = items.length < 12 ? 2 : 1;
 
   // Distance from the first card to its copy
   const loop = () => {
@@ -148,7 +151,10 @@ export function Drift<T>({
         )}
       >
         {items.map((it, i) => render(it, i, false))}
-        {!reduce && items.map((it, i) => render(it, i, true))}
+        {!reduce &&
+          Array.from({ length: repeats }, (_, r) =>
+            items.map((it, i) => <Fragment key={`${r}-${i}`}>{render(it, i, true)}</Fragment>),
+          )}
       </ul>
     </>
   );

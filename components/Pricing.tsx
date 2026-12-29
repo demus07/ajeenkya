@@ -50,8 +50,8 @@ export function Pricing() {
           className="group flex flex-col justify-between gap-6 bg-raised p-6 transition-colors hover:bg-line md:p-7"
         >
           <span>
-            <Image src={app.logoOnDark} alt={app.name} width={240} height={71} className="light-hidden h-auto w-[240px]" />
-            <Image src={app.logoOnLight} alt={app.name} width={240} height={71} className="dark-hidden h-auto w-[240px]" />
+            <Image src={app.logoOnDark} alt={app.name} width={960} height={129} sizes="240px" className="light-hidden h-auto w-[240px]" />
+            <Image src={app.logoOnLight} alt={app.name} width={960} height={129} sizes="240px" className="dark-hidden h-auto w-[240px]" />
           </span>
           <span>
             <span className="block">{app.text}</span>
